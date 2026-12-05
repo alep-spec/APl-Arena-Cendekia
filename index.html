@@ -1,0 +1,2581 @@
+<!DOCTYPE html>
+<html lang="id" data-mode="light" data-card="glass" data-theme="senja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Arena Cendekia — Platform Asesmen Digital Interaktif</title>
+  <style>
+    :root {
+      --bg-grad: linear-gradient(135deg, #2d1b36 0%, #7d3c56 45%, #e88d67 100%);
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --card-border: rgba(255, 255, 255, 0.6);
+      --text-main: #1f2430;
+      --text-muted: #5a6275;
+      --primary: #9b3b5a;
+      --primary-hover: #7d2c46;
+      --accent: #e07a5f;
+      --success: #1b8a5a;
+      --danger: #c93b4b;
+      --warning: #d9822b;
+      --input-bg: #ffffff;
+      --input-border: #d5d9e2;
+      --shadow: 0 12px 32px rgba(20, 16, 36, 0.18);
+      --radius: 16px;
+    }
+
+    html[data-theme="fajar"] {
+      --bg-grad: linear-gradient(135deg, #1a3a5c 0%, #3b7a9e 50%, #f6c28b 100%);
+      --primary: #25638a;
+      --primary-hover: #1b4b69;
+    }
+
+    html[data-theme="malam"] {
+      --bg-grad: linear-gradient(135deg, #0b1021 0%, #1b264f 55%, #274690 100%);
+      --primary: #3b66c4;
+      --primary-hover: #2b4fa0;
+    }
+
+    html[data-theme="gurun"] {
+      --bg-grad: linear-gradient(135deg, #5c3a21 0%, #b57c4a 52%, #edd1a1 100%);
+      --primary: #8c5327;
+      --primary-hover: #6d3f1c;
+    }
+
+    html[data-mode="dark"] {
+      --card-bg: rgba(22, 26, 38, 0.94);
+      --card-border: rgba(255, 255, 255, 0.14);
+      --text-main: #f1f4fa;
+      --text-muted: #a6b0c3;
+      --input-bg: #1e2436;
+      --input-border: #36405a;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    html[data-card="warm"] {
+      --card-bg: #fdf8f2;
+      --card-border: #eadbc8;
+    }
+    html[data-mode="dark"][data-card="warm"] {
+      --card-bg: #26211d;
+      --card-border: #473d35;
+    }
+
+    html[data-card="contrast"] {
+      --card-bg: #ffffff;
+      --card-border: #111827;
+    }
+    html[data-mode="dark"][data-card="contrast"] {
+      --card-bg: #0f172a;
+      --card-border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      color: var(--text-main);
+      background: var(--bg-grad);
+      background-attachment: fixed;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .scenery-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 10;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 14px 16px 104px;
+    }
+
+    /* Top Navbar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(12px);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 40;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-weight: 800;
+      font-size: 17px;
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+    }
+
+    .icon-btn {
+      border: 1px solid var(--input-border);
+      background: var(--input-bg);
+      color: var(--text-main);
+      border-radius: 12px;
+      padding: 8px 13px;
+      font-weight: 800;
+      font-size: 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .icon-btn:hover { border-color: var(--primary); }
+
+    .menu-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: 270px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+      padding: 6px;
+      z-index: 120;
+    }
+    .menu-dropdown.hidden { display: none !important; pointer-events: none !important; }
+    .menu-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .menu-item:hover { background: rgba(128, 128, 128, 0.14); }
+
+    /* Cards & Controls */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(12px);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .view.hidden, .ttab.hidden, .modal-backdrop.hidden {
+      display: none !important;
+      pointer-events: none !important;
+    }
+
+    .theme-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .theme-pill {
+      border: 1px solid rgba(255,255,255,0.45);
+      background: rgba(255,255,255,0.22);
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+    }
+    .theme-pill.active {
+      background: #ffffff;
+      color: #1f2430;
+      border-color: #ffffff;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 720px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--text-muted);
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--input-border);
+      background: var(--input-bg);
+      color: var(--text-main);
+      font-size: 14.5px;
+      outline: none;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(155, 59, 90, 0.16);
+    }
+    .textarea { min-height: 86px; resize: vertical; }
+
+    .btn {
+      border: none;
+      border-radius: 11px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.06s ease, opacity 0.15s ease;
+    }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--input-border);
+      color: var(--text-main);
+    }
+    .btn-sm { padding: 6px 10px; font-size: 12.5px; border-radius: 9px; }
+
+    .seg-group {
+      display: inline-flex;
+      background: rgba(128, 128, 128, 0.12);
+      padding: 4px;
+      border-radius: 12px;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Tabs */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      border: 1px solid var(--input-border);
+      background: var(--input-bg);
+      color: var(--text-main);
+      padding: 9px 14px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Quiz Navigation & Options */
+    .q-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .q-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--input-border);
+      background: var(--input-bg);
+      color: var(--text-main);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .q-num.answered { background: rgba(27, 138, 90, 0.18); border-color: var(--success); color: var(--success); }
+    .q-num.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .opt-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--input-border);
+      background: var(--input-bg);
+      margin-bottom: 9px;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      color: var(--text-main);
+      font-size: 14.5px;
+    }
+    .opt-card.selected {
+      border-color: var(--primary);
+      background: rgba(155, 59, 90, 0.12);
+      font-weight: 700;
+    }
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(128,128,128,0.14);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .opt-card.selected .opt-letter {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Tables & Matrix Grading */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--input-border);
+      border-radius: 12px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--input-border);
+      border-right: 1px solid var(--input-border);
+      vertical-align: top;
+      text-align: left;
+    }
+    th {
+      background: rgba(128, 128, 128, 0.1);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .sticky-col {
+      position: sticky;
+      left: 0;
+      background: var(--card-bg);
+      z-index: 2;
+      min-width: 190px;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 6px;
+      align-items: center;
+    }
+    .pt-pill {
+      border: 1px solid var(--input-border);
+      background: var(--input-bg);
+      color: var(--text-main);
+      border-radius: 7px;
+      padding: 3px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pt-pill.active {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+
+    /* Podium */
+    .podium-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      align-items: end;
+      margin: 16px 0;
+      text-align: center;
+    }
+    .podium-box {
+      border-radius: 14px;
+      padding: 14px 10px;
+      border: 1px solid var(--input-border);
+      background: rgba(128,128,128,0.08);
+    }
+    .podium-1 { border-color: #eab308; background: rgba(234, 179, 8, 0.15); min-height: 145px; }
+    .podium-2 { border-color: #94a3b8; background: rgba(148, 163, 184, 0.15); min-height: 122px; }
+    .podium-3 { border-color: #d97706; background: rgba(217, 119, 6, 0.15); min-height: 108px; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 14, 24, 0.65);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      z-index: 200;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(155, 59, 90, 0.15);
+      color: var(--primary);
+    }
+    .badge-ok { background: rgba(27, 138, 90, 0.16); color: var(--success); }
+    .badge-warn { background: rgba(217, 130, 43, 0.16); color: var(--warning); }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #182032;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      z-index: 300;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast.hidden { display: none !important; pointer-events: none !important; }
+    .arabic-quote {
+      font-size: 21px;
+      font-weight: 700;
+      text-align: center;
+      margin: 10px 0 4px;
+      direction: rtl;
+    }
+    .code-box {
+      background: rgba(15, 23, 42, 0.92);
+      color: #e2e8f0;
+      padding: 12px;
+      border-radius: 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      overflow-x: auto;
+      white-space: pre;
+      max-height: 220px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Decorative Non-Blocking Scenery -->
+  <div class="scenery-layer" aria-hidden="true">
+    <svg width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1440 900">
+      <circle cx="1180" cy="170" r="110" fill="rgba(255,244,214,0.16)" />
+      <path d="M0,740 Q360,650 720,730 T1440,700 L1440,900 L0,900 Z" fill="rgba(0,0,0,0.12)" />
+      <path d="M0,800 Q420,740 900,810 T1440,780 L1440,900 L0,900 Z" fill="rgba(0,0,0,0.18)" />
+    </svg>
+  </div>
+
+  <div class="app-shell">
+    <!-- Top Navbar -->
+    <header class="topbar">
+      <div class="brand" data-action="go-home">
+        <div class="brand-badge">AC</div>
+        <div>
+          <div class="brand-title">Arena Cendekia</div>
+          <div class="brand-sub">Asesmen Formatif &amp; Sumatif Digital</div>
+        </div>
+      </div>
+
+      <div class="nav-right">
+        <span id="cloud-indicator" class="badge">Lokal Siap</span>
+        <button type="button" class="icon-btn" data-action="toggle-menu" aria-label="Menu Utama">⋮</button>
+        <div id="main-menu" class="menu-dropdown hidden">
+          <button type="button" class="menu-item" data-action="go-home">🏠 Beranda Masuk Siswa</button>
+          <button type="button" class="menu-item" data-action="open-teacher-entry">👩‍🏫 Panel Kontrol Guru</button>
+          <button type="button" class="menu-item" data-action="open-public-board">🏆 Papan Penskoran &amp; Peringkat</button>
+          <button type="button" class="menu-item" data-action="open-modal" data-modal="modal-settings">🎨 Pengaturan &amp; Kustomisasi</button>
+          <button type="button" class="menu-item" data-action="open-modal" data-modal="modal-about">✍️ Tentang Pengembang</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- VIEW 1: HOME / STUDENT ENTRY -->
+    <section id="view-home" class="view">
+      <div class="theme-strip">
+        <button type="button" class="theme-pill active" data-action="set-theme" data-val="senja">🌅 Senja</button>
+        <button type="button" class="theme-pill" data-action="set-theme" data-val="fajar">🌤️ Fajar</button>
+        <button type="button" class="theme-pill" data-action="set-theme" data-val="malam">🌙 Malam</button>
+        <button type="button" class="theme-pill" data-action="set-theme" data-val="gurun">🏜️ Gurun</button>
+      </div>
+
+      <div class="card" style="max-width: 540px; margin: 0 auto;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+          <div>
+            <h2 style="margin:0; font-size:20px;">Masuk Arena Asesmen</h2>
+            <p style="margin:4px 0 0; font-size:13px; color:var(--text-muted);">Gunakan Kode Lobi dari guru untuk mulai mengerjakan.</p>
+          </div>
+          <div class="seg-group">
+            <button type="button" id="mode-indiv" class="seg-btn active" data-action="set-participant-mode" data-val="individu">Individu</button>
+            <button type="button" id="mode-group" class="seg-btn" data-action="set-participant-mode" data-val="kelompok">Berkelompok</button>
+          </div>
+        </div>
+
+        <div style="margin-bottom:12px;">
+          <label class="field-label" id="label-student-name" for="student-name">Nama Lengkap Siswa</label>
+          <input id="student-name" class="input" type="text" placeholder="Contoh: Ahmad Zaki" autocomplete="off" />
+        </div>
+
+        <div id="group-members-wrap" style="margin-bottom:12px; display:none;">
+          <label class="field-label" for="student-members">Anggota Kelompok (pisahkan dengan koma)</label>
+          <input id="student-members" class="input" type="text" placeholder="Contoh: Rina, Budi, Citra" autocomplete="off" />
+        </div>
+
+        <div class="grid-2" style="margin-bottom:14px;">
+          <div>
+            <label class="field-label" for="student-class">Kelas / Absen (Opsional)</label>
+            <input id="student-class" class="input" type="text" placeholder="Contoh: XI IPA 2 / 07" autocomplete="off" />
+          </div>
+          <div>
+            <label class="field-label" for="student-lobby-code">Kode Lobi (Maks. 10 Karakter)</label>
+            <input id="student-lobby-code" class="input" type="text" maxlength="10" placeholder="CONTOH: PAI01" style="text-transform:uppercase; font-weight:800; letter-spacing:1px;" autocomplete="off" />
+          </div>
+        </div>
+
+        <button type="button" id="btn-student-join" class="btn btn-primary" style="width:100%; padding:12px; font-size:15px;" data-action="student-join">
+          🚀 Gabung Lobi &amp; Mulai Asesmen
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW 2: STUDENT QUIZ -->
+    <section id="view-quiz" class="view hidden">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <div>
+            <span id="quiz-lobby-badge" class="badge">Lobi: -</span>
+            <h2 id="quiz-title" style="margin:6px 0 2px; font-size:19px;">Judul Asesmen</h2>
+            <div id="quiz-meta" style="font-size:13px; color:var(--text-muted);">Sekolah • Mata Pelajaran</div>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-outline btn-sm" data-action="reload-student-lobby">🔄 Muat Ulang Soal</button>
+            <button type="button" class="btn btn-outline btn-sm" data-action="go-home">Keluar</button>
+          </div>
+        </div>
+
+        <div id="quiz-empty-box" style="display:none; padding:24px 14px; text-align:center; border:1px dashed var(--input-border); border-radius:14px;">
+          <p style="margin:0 0 12px; font-weight:600;">Guru belum menambahkan soal pada lobi ini atau soal sedang disinkronkan dari server.</p>
+          <button type="button" class="btn btn-primary" data-action="reload-student-lobby">🔄 Muat Ulang Soal Lobi</button>
+        </div>
+
+        <div id="quiz-active-box">
+          <div id="quiz-nav" class="q-nav"></div>
+          <div id="quiz-question-container"></div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:16px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline" data-action="prev-question">⬅️ Sebelumnya</button>
+            <span id="quiz-progress-text" style="font-size:13px; font-weight:700; color:var(--text-muted);">Soal 1 dari 1</span>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline" data-action="next-question">Berikutnya ➡️</button>
+              <button type="button" id="btn-submit-quiz" class="btn btn-success" data-action="submit-quiz">✅ Kumpulkan Jawaban</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: STUDENT RESULT & LEADERBOARD -->
+    <section id="view-result" class="view hidden">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <div>
+            <span class="badge badge-ok">Papan Penskoran</span>
+            <h2 id="res-heading" style="margin:6px 0 2px; font-size:20px;">Hasil &amp; Peringkat Peserta</h2>
+            <p id="res-sub" style="margin:0; font-size:13px; color:var(--text-muted);">-</p>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-outline btn-sm" data-action="refresh-leaderboard">🔄 Segarkan Peringkat</button>
+            <button type="button" class="btn btn-primary btn-sm" data-action="go-home">🏠 Beranda</button>
+          </div>
+        </div>
+
+        <div id="res-summary-cards" class="grid-3" style="margin-bottom:16px;"></div>
+        <div id="res-podium" class="podium-grid"></div>
+
+        <h3 style="margin:16px 0 8px; font-size:16px;">Papan Penskoran &amp; Peringkat Lengkap</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Peringkat</th>
+                <th>Nama Peserta</th>
+                <th>Kelas</th>
+                <th>Skor PG</th>
+                <th>Skor Isian/Esai</th>
+                <th>Nilai Akhir (0–100)</th>
+              </tr>
+            </thead>
+            <tbody id="res-leaderboard-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: TEACHER AUTH -->
+    <section id="view-teacher-auth" class="view hidden">
+      <div class="card" style="max-width: 480px; margin: 0 auto;">
+        <h2 style="margin:0 0 4px; font-size:20px;">Masuk Ruang Guru</h2>
+        <p style="margin:0 0 14px; font-size:13px; color:var(--text-muted);">
+          Setiap alamat Gmail memiliki ruang penyimpanan lobi, soal, dan nilai siswa secara persisten.
+        </p>
+
+        <div style="margin-bottom:12px;">
+          <label class="field-label" for="auth-teacher-name">Nama Lengkap Guru</label>
+          <input id="auth-teacher-name" class="input" type="text" placeholder="Contoh: Ust. Alif Putra Indiarto, S.Pd." />
+        </div>
+
+        <div style="margin-bottom:12px;">
+          <label class="field-label" for="auth-teacher-gmail">Alamat Email (Gmail)</label>
+          <input id="auth-teacher-gmail" class="input" type="email" placeholder="namaanda@gmail.com" />
+        </div>
+
+        <div style="margin-bottom:14px;">
+          <label class="field-label" for="auth-teacher-pin">PIN Keamanan Guru (Default: 110505)</label>
+          <input id="auth-teacher-pin" class="input" type="password" inputmode="numeric" maxlength="12" placeholder="Masukkan PIN (Default: 110505)" />
+        </div>
+
+        <button type="button" class="btn btn-primary" style="width:100%; padding:12px;" data-action="teacher-login">
+          🔐 Masuk ke Panel Kontrol Guru
+        </button>
+
+        <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--input-border); font-size:12.5px; color:var(--text-muted);">
+          Butuh bantuan akses atau reset PIN? Hubungi pengembang via
+          <a href="https://wa.me/6283843412876" target="_blank" rel="noopener" style="color:var(--primary); font-weight:700;">WhatsApp (083843412876)</a>
+          atau
+          <a href="mailto:alfptrind4431@gmail.com" style="color:var(--primary); font-weight:700;">Gmail (alfptrind4431@gmail.com)</a>.
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: TEACHER DASHBOARD -->
+    <section id="view-teacher" class="view hidden">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <div>
+            <span id="td-gmail-badge" class="badge">guru@gmail.com</span>
+            <h2 id="td-welcome" style="margin:5px 0 2px; font-size:19px;">Panel Kontrol Guru</h2>
+            <div id="td-lobby-summary" style="font-size:13px; color:var(--text-muted);">Lobi Aktif: -</div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <select id="td-lobby-switcher" class="select" style="width:auto; min-width:170px;" data-action="switch-lobby"></select>
+            <button type="button" class="btn btn-outline btn-sm" data-action="sync-now">☁️ Sinkronkan Server</button>
+            <button type="button" class="btn btn-danger btn-sm" data-action="teacher-logout">Keluar</button>
+          </div>
+        </div>
+
+        <!-- 4 Main Teacher Tabs -->
+        <div class="tab-bar">
+          <button type="button" class="tab-btn active" data-tab="ttab-lobby">1. Pengaturan Lobi</button>
+          <button type="button" class="tab-btn" data-tab="ttab-questions">2. Bank Soal (<span id="tab-q-count">0</span>)</button>
+          <button type="button" class="tab-btn" data-tab="ttab-grading">3. Pemeriksaan Jawaban &amp; Poin</button>
+          <button type="button" class="tab-btn" data-tab="ttab-ranking">4. Podium, Raport Excel &amp; Cloud</button>
+        </div>
+
+        <!-- TAB 1: LOBBY SETTINGS -->
+        <div id="ttab-lobby" class="ttab">
+          <div class="grid-2" style="margin-bottom:12px;">
+            <div>
+              <label class="field-label" for="tp-lobby-code">Kode Lobi (Maks. 10 Karakter, Tanpa Spasi)</label>
+              <div style="display:flex; gap:8px;">
+                <input id="tp-lobby-code" class="input" type="text" maxlength="10" style="text-transform:uppercase; font-weight:800;" placeholder="PAI2026" />
+                <button type="button" class="btn btn-outline btn-sm" data-action="copy-lobby-code">📋 Salin</button>
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="tp-lobby-title">Judul Asesmen / Ujian</label>
+              <input id="tp-lobby-title" class="input" type="text" placeholder="Contoh: Asesmen Sumatif Akhir Semester" />
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:12px;">
+            <div>
+              <label class="field-label" for="tp-lobby-school">Nama Sekolah / Madrasah</label>
+              <input id="tp-lobby-school" class="input" type="text" placeholder="Contoh: SMA Nahdlatul Ulama Bondowoso" />
+            </div>
+            <div>
+              <label class="field-label" for="tp-lobby-subject">Mata Pelajaran</label>
+              <input id="tp-lobby-subject" class="input" type="text" placeholder="Contoh: Pendidikan Agama Islam" />
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-top:14px;">
+            <div style="font-size:13px; color:var(--text-muted);" id="tp-roster-count">
+              Peserta Terdaftar di Lobi Ini: 0 siswa
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button type="button" class="btn btn-outline" data-action="new-lobby">+ Buat Lobi Baru</button>
+              <button type="button" class="btn btn-primary" data-action="save-lobby">💾 Simpan &amp; Aktifkan Lobi ke Server</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: QUESTION BANK -->
+        <div id="ttab-questions" class="ttab hidden">
+          <div style="padding:14px; border:1px solid var(--input-border); border-radius:14px; margin-bottom:16px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+              <h3 id="q-form-heading" style="margin:0; font-size:16px;">Tambah / Edit Soal Asesmen</h3>
+              <button type="button" class="btn btn-outline btn-sm" data-action="toggle-bulk-box">📥 Impor Banyak Soal (JSON)</button>
+            </div>
+
+            <!-- Collapsible Bulk Import -->
+            <div id="bulk-import-box" style="display:none; padding:12px; border-radius:12px; background:rgba(128,128,128,0.08); margin-bottom:12px;">
+              <label class="field-label" for="bulk-json-input">Tempel Array JSON Soal (Contoh format sudah tersedia)</label>
+              <textarea id="bulk-json-input" class="textarea" placeholder='[{"type":"mc","points":10,"prompt":"Ibukota Indonesia?","options":["Jakarta","Bandung","Surabaya"],"correctIndex":0},{"type":"essay","points":20,"prompt":"Jelaskan makna ikhlas!","rubric":"Menyebutkan niat karena Allah"}]'></textarea>
+              <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:8px;">
+                <button type="button" class="btn btn-success btn-sm" data-action="import-bulk-json">✅ Impor &amp; Unggah ke Lobi</button>
+              </div>
+            </div>
+
+            <input type="hidden" id="qf-edit-id" value="" />
+
+            <div class="grid-2" style="margin-bottom:10px;">
+              <div>
+                <label class="field-label" for="qf-type">Tipe Soal</label>
+                <select id="qf-type" class="select" data-action="change-q-type">
+                  <option value="mc">Pilihan Ganda (Koreksi Otomatis, Acak Fisher-Yates)</option>
+                  <option value="short">Isian Singkat (Koreksi Manual Guru)</option>
+                  <option value="essay">Esai / Uraian (Koreksi Manual Guru)</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="qf-points">Bobot Poin Maksimal</label>
+                <input id="qf-points" class="input" type="number" min="1" max="100" value="10" />
+              </div>
+            </div>
+
+            <div style="margin-bottom:10px;">
+              <label class="field-label" for="qf-prompt">Pertanyaan / Butir Soal</label>
+              <textarea id="qf-prompt" class="textarea" placeholder="Tuliskan pertanyaan soal di sini..."></textarea>
+            </div>
+
+            <!-- Multiple Choice Options (3 to 10) -->
+            <div id="qf-mc-box" style="margin-bottom:10px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <label class="field-label" style="margin:0;">Opsi Jawaban (3–10 Opsi, klik radio untuk Kunci Jawaban)</label>
+                <button type="button" class="btn btn-outline btn-sm" data-action="add-mc-option">+ Tambah Opsi</button>
+              </div>
+              <div id="qf-options-list"></div>
+            </div>
+
+            <!-- Rubric for Short/Essay -->
+            <div id="qf-rubric-box" style="margin-bottom:10px; display:none;">
+              <label class="field-label" for="qf-rubric">Pedoman Penskoran / Kunci Jawaban Guru (Tidak tampil di siswa)</label>
+              <textarea id="qf-rubric" class="textarea" placeholder="Tuliskan kata kunci atau pedoman penilaian untuk memudahkan koreksi..."></textarea>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end;">
+              <button type="button" class="btn btn-outline" data-action="reset-q-form">Batal / Bersihkan</button>
+              <button type="button" class="btn btn-primary" data-action="save-question">💾 Simpan Soal &amp; Unggah ke Lobi</button>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <h3 style="margin:0; font-size:16px;">Daftar Soal Tersimpan di Lobi</h3>
+            <button type="button" class="btn btn-success btn-sm" data-action="sync-now">☁️ Kirim &amp; Sinkronkan Semua Soal ke Server</button>
+          </div>
+          <div id="teacher-question-list"></div>
+        </div>
+
+        <!-- TAB 3: MATRIX GRADING -->
+        <div id="ttab-grading" class="ttab hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+            <div>
+              <h3 style="margin:0; font-size:16px;">Matriks Pemeriksaan Jawaban &amp; Poin Siswa</h3>
+              <p style="margin:3px 0 0; font-size:12.5px; color:var(--text-muted);">
+                Pilihan ganda dikoreksi otomatis. Klik tombol persentase poin (0%–100%) atau ketik angka presisi untuk soal Isian/Esai.
+              </p>
+            </div>
+            <div class="seg-group">
+              <button type="button" id="filter-all-q" class="seg-btn active" data-action="set-grade-filter" data-val="all">Semua Soal</button>
+              <button type="button" id="filter-manual-q" class="seg-btn" data-action="set-grade-filter" data-val="manual">Khusus Esai &amp; Isian</button>
+            </div>
+          </div>
+
+          <div class="table-wrap" style="margin-bottom:14px;">
+            <table>
+              <thead id="grading-thead"></thead>
+              <tbody id="grading-tbody"></tbody>
+            </table>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end;">
+            <button type="button" class="btn btn-success" data-action="submit-all-grades">✅ Submit &amp; Simpan Semua Koreksi</button>
+            <button type="button" class="btn btn-primary" data-action="request-excel-export">📊 Unduh Excel Raport (.xlsx)</button>
+          </div>
+        </div>
+
+        <!-- TAB 4: PODIUM, EXCEL EXPORT & CLOUD CONFIG -->
+        <div id="ttab-ranking" class="ttab hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+            <h3 style="margin:0; font-size:17px;">Podium Juara 1–2–3 &amp; Rekap Nilai</h3>
+            <button type="button" class="btn btn-primary" data-action="request-excel-export">📊 Unduh Excel 3-Sheet (.xlsx) Terlindungi PIN</button>
+          </div>
+
+          <div id="teacher-podium" class="podium-grid"></div>
+
+          <div class="table-wrap" style="margin-bottom:20px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Peringkat</th>
+                  <th>Nama Peserta</th>
+                  <th>Kelas</th>
+                  <th>Skor PG</th>
+                  <th>Skor Isian/Esai</th>
+                  <th>Total Poin</th>
+                  <th>Nilai Akhir (0–100)</th>
+                </tr>
+              </thead>
+              <tbody id="teacher-ranking-body"></tbody>
+            </table>
+          </div>
+
+          <div style="padding:14px; border:1px solid var(--input-border); border-radius:14px;">
+            <h4 style="margin:0 0 8px; font-size:15px;">Konfigurasi Cloud Server (Google Apps Script /exec) &amp; PIN</h4>
+            <div class="grid-2" style="margin-bottom:10px;">
+              <div>
+                <label class="field-label" for="cfg-drive-url">URL Web App Google Apps Script (/exec)</label>
+                <input id="cfg-drive-url" class="input" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+              </div>
+              <div>
+                <label class="field-label" for="cfg-teacher-pin">Ubah PIN Guru</label>
+                <input id="cfg-teacher-pin" class="input" type="text" inputmode="numeric" maxlength="12" placeholder="110505" />
+              </div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+              <button type="button" class="btn btn-primary btn-sm" data-action="save-cloud-pin">💾 Simpan Konfigurasi Cloud &amp; PIN</button>
+              <button type="button" class="btn btn-outline btn-sm" data-action="ping-cloud">📡 Uji Koneksi Server</button>
+              <button type="button" class="btn btn-outline btn-sm" data-action="open-modal" data-modal="modal-gas-script">📜 Lihat Kode Server (Kode.gs)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL: SETTINGS -->
+  <div id="modal-settings" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="margin:0;">🎨 Pengaturan &amp; Kustomisasi Tampilan</h3>
+        <button type="button" class="btn btn-outline btn-sm" data-action="close-modals">✕</button>
+      </div>
+      <div style="margin-bottom:12px;">
+        <label class="field-label">Mode Warna Antarmuka</label>
+        <div class="seg-group">
+          <button type="button" class="seg-btn active" data-action="set-ui-mode" data-val="light">☀️ Mode Terang</button>
+          <button type="button" class="seg-btn" data-action="set-ui-mode" data-val="dark">🌙 Mode Gelap</button>
+        </div>
+      </div>
+      <div style="margin-bottom:14px;">
+        <label class="field-label">Karakter Gaya Kartu</label>
+        <div class="seg-group">
+          <button type="button" class="seg-btn active" data-action="set-card-style" data-val="glass">Kaca Elegan</button>
+          <button type="button" class="seg-btn" data-action="set-card-style" data-val="warm">Klasik Hangat</button>
+          <button type="button" class="seg-btn" data-action="set-card-style" data-val="contrast">Kontras Tinggi</button>
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary" style="width:100%;" data-action="close-modals">Selesai</button>
+    </div>
+  </div>
+
+  <!-- MODAL: ABOUT DEVELOPER -->
+  <div id="modal-about" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="margin:0;">✍️ Tentang Pengembang</h3>
+        <button type="button" class="btn btn-outline btn-sm" data-action="close-modals">✕</button>
+      </div>
+      <div class="arabic-quote">خَيْرُ النَّاسِ أَنْفَعُهُمْ لِلنَّاسِ</div>
+      <p style="text-align:center; font-size:12.5px; color:var(--text-muted); margin:0 0 12px;">
+        "Sebaik-baik manusia adalah yang paling bermanfaat bagi manusia lainnya."
+      </p>
+      <p style="font-size:14px; line-height:1.55; margin:0 0 10px;">
+        <strong>Arena Cendekia</strong> dikembangkan oleh <strong>Alif Putra Indiarto</strong> (<em>A.P. El-Junaid</em>) sebagai sarana evaluasi pembelajaran yang jujur, interaktif, dan mudah diakses oleh seluruh pendidik.
+      </p>
+      <div style="padding:12px; border-radius:12px; background:rgba(128,128,128,0.09); font-style:italic; font-size:13px; line-height:1.6; margin-bottom:12px;">
+        <strong>Lentera Manfaat</strong><br/>
+        Ilmu bukan sekadar angka di atas kertas,<br/>
+        ia adalah cahaya yang menuntun langkah,<br/>
+        tumbuh dalam ketekunan, jujur dalam ujian,<br/>
+        dan abadi saat dibagikan untuk sesama.
+      </div>
+      <div style="font-size:12.5px; color:var(--text-muted); margin-bottom:12px;">
+        Kontak: WhatsApp <strong>083843412876</strong> • Email <strong>alfptrind4431@gmail.com</strong>
+      </div>
+      <button type="button" class="btn btn-primary" style="width:100%;" data-action="close-modals">Tutup</button>
+    </div>
+  </div>
+
+  <!-- MODAL: PIN VERIFICATION FOR EXCEL EXPORT -->
+  <div id="modal-pin-export" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="margin:0;">🔐 Verifikasi PIN Guru</h3>
+        <button type="button" class="btn btn-outline btn-sm" data-action="close-modals">✕</button>
+      </div>
+      <p style="font-size:13px; color:var(--text-muted); margin:0 0 12px;">
+        Masukkan PIN keamanan guru untuk mengunduh file laporan <strong>Microsoft Excel (.xlsx) 3-Sheet</strong>.
+      </p>
+      <input id="export-pin-input" class="input" type="password" inputmode="numeric" placeholder="Masukkan PIN Guru" style="margin-bottom:12px;" />
+      <button type="button" class="btn btn-success" style="width:100%;" data-action="confirm-excel-export">✅ Verifikasi &amp; Unduh .xlsx</button>
+    </div>
+  </div>
+
+  <!-- MODAL: GOOGLE APPS SCRIPT HELPER -->
+  <div id="modal-gas-script" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:620px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="margin:0;">📜 Kode Server Google Apps Script (Kode.gs)</h3>
+        <button type="button" class="btn btn-outline btn-sm" data-action="close-modals">✕</button>
+      </div>
+      <p style="font-size:12.5px; color:var(--text-muted); margin:0 0 10px;">
+        Salin kode ini ke <strong>script.google.com</strong>, lalu klik <strong>Deploy &rarr; New deployment &rarr; Web app</strong> (Execute as: <em>Me</em>, Who has access: <em>Anyone</em>), dan tempel URL <code>/exec</code>-nya di pengaturan Cloud.
+      </p>
+      <pre id="gas-source-code" class="code-box">function getOrCreateFolder_() {
+  var name = "ArenaCendekia_DB";
+  var it = DriveApp.getFoldersByName(name);
+  return it.hasNext() ? it.next() : DriveApp.createFolder(name);
+}
+
+function readLobby_(folder, code) {
+  var fname = "lobby_" + code + ".json";
+  var files = folder.getFilesByName(fname);
+  if (!files.hasNext()) return null;
+  try { return JSON.parse(files.next().getBlob().getDataAsString()); } catch (e) { return null; }
+}
+
+function writeLobby_(folder, code, obj) {
+  var fname = "lobby_" + code + ".json";
+  var files = folder.getFilesByName(fname);
+  var json = JSON.stringify(obj);
+  if (files.hasNext()) {
+    files.next().setContent(json);
+  } else {
+    folder.createFile(fname, json, MimeType.PLAIN_TEXT);
+  }
+}
+
+function doGet(e) {
+  var p = (e && e.parameter) || {};
+  var code = String(p.code || "").trim().toUpperCase();
+  var folder = getOrCreateFolder_();
+  var lobby = code ? readLobby_(folder, code) : null;
+  var out = JSON.stringify({ ok: true, lobby: lobby });
+  if (p.callback) {
+    return ContentService.createTextOutput(p.callback + "(" + out + ")").setMimeType(ContentService.MimeType.JAVASCRIPT);
+  }
+  return ContentService.createTextOutput(out).setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var body = JSON.parse((e && e.postData && e.postData.contents) || "{}");
+    var code = String(body.code || "").trim().toUpperCase();
+    if (!code) return ContentService.createTextOutput(JSON.stringify({ ok: false })).setMimeType(ContentService.MimeType.JSON);
+    var folder = getOrCreateFolder_();
+    var existing = readLobby_(folder, code) || { code: code, questions: [], participants: [], submissions: [] };
+
+    if (body.action === "saveLobby" && body.lobby) {
+      var incoming = body.lobby;
+      existing.title = incoming.title || existing.title;
+      existing.schoolName = incoming.schoolName || existing.schoolName;
+      existing.subject = incoming.subject || existing.subject;
+      existing.ownerGmail = incoming.ownerGmail || existing.ownerGmail;
+      existing.ownerName = incoming.ownerName || existing.ownerName;
+      if (Array.isArray(incoming.questions)) existing.questions = incoming.questions;
+      if (Array.isArray(incoming.submissions)) {
+        var map = {};
+        (existing.submissions || []).forEach(function(s) { if (s && s.id) map[s.id] = s; });
+        incoming.submissions.forEach(function(s) { if (s && s.id) map[s.id] = s; });
+        existing.submissions = Object.keys(map).map(function(k) { return map[k]; });
+      }
+      existing.updatedAt = Date.now();
+      writeLobby_(folder, code, existing);
+    } else if (body.action === "joinLobby" && body.participant) {
+      existing.participants = existing.participants || [];
+      existing.participants.push(body.participant);
+      writeLobby_(folder, code, existing);
+    } else if (body.action === "submitScore" && body.submission) {
+      existing.submissions = existing.submissions || [];
+      var idx = existing.submissions.findIndex(function(s) { return s.id === body.submission.id; });
+      if (idx >= 0) existing.submissions[idx] = body.submission;
+      else existing.submissions.push(body.submission);
+      writeLobby_(folder, code, existing);
+    }
+    return ContentService.createTextOutput(JSON.stringify({ ok: true, lobby: existing })).setMimeType(ContentService.MimeType.JSON);
+  } finally {
+    lock.releaseLock();
+  }
+}</pre>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:10px;">
+        <button type="button" class="btn btn-primary btn-sm" data-action="copy-gas-code">📋 Salin Kode.gs</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "arena_cendekia_v7_state";
+      const DEFAULT_PIN = "110505";
+      const DEFAULT_DRIVE_API_URL = "";
+
+      const state = {
+        ui: { theme: "senja", mode: "light", card: "glass" },
+        cloudUrl: DEFAULT_DRIVE_API_URL,
+        currentTeacher: null,
+        teacherVaults: {},
+        lobbies: {},
+        studentSession: null,
+        gradeFilter: "all",
+        lobbyFormDirty: false,
+        pollTimer: null
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      function escHtml(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function showToast(msg) {
+        const el = $("toast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove("hidden");
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.add("hidden"), 3200);
+      }
+
+      function safeParse(str, fallback) {
+        try { return JSON.parse(str); } catch (_) { return fallback; }
+      }
+
+      function normalizeCode(raw) {
+        return String(raw || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 10);
+      }
+
+      function normalizeQuestion(q, idx) {
+        if (!q || typeof q !== "object") return null;
+        let type = String(q.type || "mc").toLowerCase();
+        if (type === "pg" || type === "multiple_choice") type = "mc";
+        if (type === "isian" || type === "short_answer") type = "short";
+        if (type === "esai" || type === "uraian") type = "essay";
+        const options = Array.isArray(q.options) ? q.options.map((o) => String(o)) : ["Opsi A", "Opsi B", "Opsi C"];
+        return {
+          id: q.id || ("q_" + Date.now() + "_" + idx + "_" + Math.random().toString(36).slice(2, 6)),
+          type,
+          prompt: String(q.prompt || q.question || q.text || ""),
+          options: type === "mc" ? options : [],
+          correctIndex: Number.isFinite(Number(q.correctIndex)) ? Number(q.correctIndex) : 0,
+          rubric: String(q.rubric || q.explanation || ""),
+          points: Math.max(1, Number(q.points) || 10)
+        };
+      }
+
+      function extractLobbyQuestions(lobby) {
+        if (!lobby || typeof lobby !== "object") return [];
+        const raw = lobby.questions || lobby.items || lobby.soal || lobby.questionList || [];
+        if (!Array.isArray(raw)) return [];
+        return raw.map((q, i) => normalizeQuestion(q, i)).filter(Boolean);
+      }
+
+      function mergeQuestionsSmart(localQs, remoteQs) {
+        const map = new Map();
+        (localQs || []).forEach((q, i) => {
+          const nq = normalizeQuestion(q, i);
+          if (nq) map.set(nq.id, nq);
+        });
+        (remoteQs || []).forEach((q, i) => {
+          const nq = normalizeQuestion(q, i);
+          if (nq && !map.has(nq.id)) map.set(nq.id, nq);
+        });
+        return Array.from(map.values());
+      }
+
+      function mergeSubmissionsSmart(localSubs, remoteSubs) {
+        const map = new Map();
+        (localSubs || []).forEach((s) => {
+          if (s && s.id) map.set(s.id, s);
+        });
+        (remoteSubs || []).forEach((s) => {
+          if (!s || !s.id) return;
+          const prev = map.get(s.id);
+          if (!prev || (Number(s.updatedAt || 0) >= Number(prev.updatedAt || 0))) {
+            map.set(s.id, s);
+          }
+        });
+        return Array.from(map.values());
+      }
+
+      function createEmptyLobby(code, teacher) {
+        return {
+          code: normalizeCode(code) || "ARENA01",
+          title: "Asesmen Pembelajaran",
+          schoolName: "",
+          subject: "",
+          ownerGmail: teacher ? teacher.gmail : "",
+          ownerName: teacher ? teacher.name : "",
+          questions: [],
+          participants: [],
+          submissions: [],
+          updatedAt: Date.now()
+        };
+      }
+
+      function saveState() {
+        try {
+          if (state.currentTeacher && state.currentTeacher.gmail) {
+            const g = state.currentTeacher.gmail;
+            if (!state.teacherVaults[g]) {
+              state.teacherVaults[g] = { pin: state.currentTeacher.pin || DEFAULT_PIN, name: state.currentTeacher.name, activeCode: "", lobbies: {} };
+            }
+            const vault = state.teacherVaults[g];
+            Object.keys(state.lobbies).forEach((code) => {
+              if (state.lobbies[code].ownerGmail === g) {
+                vault.lobbies[code] = state.lobbies[code];
+              }
+            });
+          }
+          const payload = {
+            ui: state.ui,
+            cloudUrl: state.cloudUrl,
+            currentTeacher: state.currentTeacher,
+            teacherVaults: state.teacherVaults,
+            lobbies: state.lobbies
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (err) {
+          console.warn("Gagal menyimpan localStorage:", err);
+        }
+      }
+
+      function loadState() {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const data = safeParse(raw, null);
+        if (data && typeof data === "object") {
+          if (data.ui) Object.assign(state.ui, data.ui);
+          if (typeof data.cloudUrl === "string") state.cloudUrl = data.cloudUrl;
+          if (data.currentTeacher) state.currentTeacher = data.currentTeacher;
+          if (data.teacherVaults) state.teacherVaults = data.teacherVaults;
+          if (data.lobbies) state.lobbies = data.lobbies;
+        }
+        applyUiPreferences();
+      }
+
+      function applyUiPreferences() {
+        const html = document.documentElement;
+        html.setAttribute("data-theme", state.ui.theme || "senja");
+        html.setAttribute("data-mode", state.ui.mode || "light");
+        html.setAttribute("data-card", state.ui.card || "glass");
+        document.querySelectorAll(".theme-pill").forEach((b) => {
+          b.classList.toggle("active", b.dataset.val === state.ui.theme);
+        });
+        document.querySelectorAll('[data-action="set-ui-mode"]').forEach((b) => {
+          b.classList.toggle("active", b.dataset.val === state.ui.mode);
+        });
+        document.querySelectorAll('[data-action="set-card-style"]').forEach((b) => {
+          b.classList.toggle("active", b.dataset.val === state.ui.card);
+        });
+      }
+
+      function isUserEditingFormControl() {
+        const el = document.activeElement;
+        if (!el) return false;
+        const tag = el.tagName;
+        return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+      }
+
+      /* ---------------- CLOUD SYNC WITH TIMEOUT & JSONP FALLBACK ---------------- */
+      function setCloudStatus(text, ok) {
+        const el = $("cloud-indicator");
+        if (!el) return;
+        el.textContent = text;
+        el.className = "badge " + (ok === true ? "badge-ok" : ok === false ? "badge-warn" : "");
+      }
+
+      async function fetchWithTimeout(url, options, timeoutMs) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs || 10000);
+        try {
+          return await fetch(url, { ...options, signal: controller.signal });
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      function fetchJsonpGet(url) {
+        return new Promise((resolve) => {
+          const cbName = "ac_cb_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
+          const script = document.createElement("script");
+          const timer = setTimeout(() => {
+            delete window[cbName];
+            script.remove();
+            resolve(null);
+          }, 9000);
+          window[cbName] = (data) => {
+            clearTimeout(timer);
+            delete window[cbName];
+            script.remove();
+            resolve(data);
+          };
+          const sep = url.includes("?") ? "&" : "?";
+          script.src = `${url}${sep}callback=${cbName}`;
+          script.onerror = () => {
+            clearTimeout(timer);
+            delete window[cbName];
+            script.remove();
+            resolve(null);
+          };
+          document.body.appendChild(script);
+        });
+      }
+
+      async function postToServer(action, payload) {
+        const url = (state.cloudUrl || "").trim();
+        if (!url) return null;
+        try {
+          setCloudStatus("Menyinkronkan...", null);
+          const res = await fetchWithTimeout(url, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action, ...payload })
+          }, 12000);
+          const text = await res.text();
+          const json = safeParse(text, { ok: res.ok });
+          setCloudStatus("Server Terhubung", true);
+          return json;
+        } catch (err) {
+          setCloudStatus("Mode Lokal", false);
+          return null;
+        }
+      }
+
+      async function fetchLobbyFromServer(code) {
+        const cleanCode = normalizeCode(code);
+        const localLobby = state.lobbies[cleanCode] || null;
+        const url = (state.cloudUrl || "").trim();
+        if (!url) return localLobby;
+        try {
+          setCloudStatus("Memuat Lobi...", null);
+          const sep = url.includes("?") ? "&" : "?";
+          const reqUrl = `${url}${sep}action=getLobby&code=${encodeURIComponent(cleanCode)}&t=${Date.now()}`;
+          let data = null;
+          try {
+            const res = await fetchWithTimeout(reqUrl, { method: "GET" }, 9000);
+            const text = await res.text();
+            data = safeParse(text, null);
+          } catch (_) {
+            data = await fetchJsonpGet(reqUrl);
+          }
+          const remoteLobby = data && (data.lobby || (data.code ? data : null));
+          if (remoteLobby && remoteLobby.code) {
+            const merged = {
+              ...(localLobby || createEmptyLobby(cleanCode, null)),
+              ...remoteLobby,
+              code: cleanCode,
+              questions: mergeQuestionsSmart(
+                localLobby ? extractLobbyQuestions(localLobby) : [],
+                extractLobbyQuestions(remoteLobby)
+              ),
+              submissions: mergeSubmissionsSmart(
+                localLobby ? localLobby.submissions : [],
+                remoteLobby.submissions || remoteLobby.scores || []
+              )
+            };
+            state.lobbies[cleanCode] = merged;
+            saveState();
+            setCloudStatus("Server Terhubung", true);
+            return merged;
+          }
+          setCloudStatus("Server Terhubung", true);
+          return localLobby;
+        } catch (err) {
+          setCloudStatus("Mode Lokal", false);
+          return localLobby;
+        }
+      }
+
+      async function syncLobbyToServer(code) {
+        const cleanCode = normalizeCode(code);
+        const lobby = state.lobbies[cleanCode];
+        if (!lobby) return;
+        lobby.updatedAt = Date.now();
+        saveState();
+        await postToServer("saveLobby", { code: cleanCode, lobby });
+      }
+
+      /* ---------------- NAVIGATION ---------------- */
+      function showView(viewId) {
+        document.querySelectorAll(".view").forEach((v) => v.classList.add("hidden"));
+        const target = $(viewId);
+        if (target) target.classList.remove("hidden");
+        $("main-menu").classList.add("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function switchTeacherTab(tabId) {
+        document.querySelectorAll(".ttab").forEach((t) => t.classList.add("hidden"));
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabId));
+        const target = $(tabId);
+        if (target) target.classList.remove("hidden");
+        if (tabId === "ttab-grading") renderGradingMatrix();
+        if (tabId === "ttab-ranking") renderTeacherRanking();
+      }
+
+      /* ---------------- TEACHER AUTH & VAULT ---------------- */
+      function getActiveTeacherLobby() {
+        if (!state.currentTeacher) return null;
+        const vault = state.teacherVaults[state.currentTeacher.gmail];
+        if (!vault) return null;
+        const code = vault.activeCode;
+        return code && state.lobbies[code] ? state.lobbies[code] : null;
+      }
+
+      function handleTeacherLogin() {
+        const name = ($("auth-teacher-name").value || "").trim();
+        const gmail = ($("auth-teacher-gmail").value || "").trim().toLowerCase();
+        const pin = ($("auth-teacher-pin").value || "").trim();
+
+        if (!name || !gmail || !gmail.includes("@")) {
+          showToast("Isi Nama Guru dan alamat Gmail yang valid.");
+          return;
+        }
+        if (!pin) {
+          showToast("Masukkan PIN keamanan guru.");
+          return;
+        }
+
+        const existingVault = state.teacherVaults[gmail];
+        const expectedPin = existingVault && existingVault.pin ? existingVault.pin : DEFAULT_PIN;
+        if (pin !== expectedPin) {
+          showToast("PIN salah! (Default awal: 110505)");
+          return;
+        }
+
+        state.currentTeacher = { name, gmail, pin: expectedPin };
+        if (!state.teacherVaults[gmail]) {
+          const initCode = "AC" + Math.floor(1000 + Math.random() * 9000);
+          const lobby = createEmptyLobby(initCode, state.currentTeacher);
+          state.lobbies[initCode] = lobby;
+          state.teacherVaults[gmail] = {
+            pin: expectedPin,
+            name,
+            activeCode: initCode,
+            lobbies: { [initCode]: lobby }
+          };
+        } else {
+          const vault = state.teacherVaults[gmail];
+          vault.name = name;
+          Object.keys(vault.lobbies || {}).forEach((c) => {
+            if (!state.lobbies[c]) state.lobbies[c] = vault.lobbies[c];
+          });
+          if (!vault.activeCode || !state.lobbies[vault.activeCode]) {
+            const codes = Object.keys(vault.lobbies || {});
+            if (codes.length) {
+              vault.activeCode = codes[0];
+            } else {
+              const initCode = "AC" + Math.floor(1000 + Math.random() * 9000);
+              const lobby = createEmptyLobby(initCode, state.currentTeacher);
+              state.lobbies[initCode] = lobby;
+              vault.lobbies[initCode] = lobby;
+              vault.activeCode = initCode;
+            }
+          }
+        }
+
+        state.lobbyFormDirty = false;
+        saveState();
+        renderTeacherDashboard(true);
+        showView("view-teacher");
+        startTeacherPolling();
+        showToast("Selamat datang, " + name + "!");
+      }
+
+      function startTeacherPolling() {
+        clearInterval(state.pollTimer);
+        state.pollTimer = setInterval(async () => {
+          if ($("view-teacher").classList.contains("hidden")) return;
+          if (isUserEditingFormControl() || state.lobbyFormDirty) return;
+          const lobby = getActiveTeacherLobby();
+          if (!lobby || !state.cloudUrl) return;
+          await fetchLobbyFromServer(lobby.code);
+          renderTeacherDashboard(false);
+        }, 8000);
+      }
+
+      function renderTeacherDashboard(forceFormRefresh) {
+        const teacher = state.currentTeacher;
+        if (!teacher) return;
+        const vault = state.teacherVaults[teacher.gmail];
+        const lobby = getActiveTeacherLobby();
+        if (!vault || !lobby) return;
+
+        $("td-gmail-badge").textContent = teacher.gmail;
+        $("td-welcome").textContent = "Halo, " + teacher.name;
+        const qs = extractLobbyQuestions(lobby);
+        $("td-lobby-summary").textContent = `Kode Lobi Aktif: ${lobby.code} • ${qs.length} Soal • ${(lobby.submissions || []).length} Jawaban Masuk`;
+        $("tab-q-count").textContent = String(qs.length);
+
+        const switcher = $("td-lobby-switcher");
+        const codes = Object.keys(vault.lobbies || {});
+        switcher.innerHTML = codes.map((c) => `<option value="${escHtml(c)}" ${c === lobby.code ? "selected" : ""}>Lobi: ${escHtml(c)}</option>`).join("");
+
+        if (forceFormRefresh || (!state.lobbyFormDirty && !isUserEditingFormControl())) {
+          $("tp-lobby-code").value = lobby.code;
+          $("tp-lobby-title").value = lobby.title || "";
+          $("tp-lobby-school").value = lobby.schoolName || "";
+          $("tp-lobby-subject").value = lobby.subject || "";
+        }
+
+        const roster = lobby.participants || [];
+        const subs = lobby.submissions || [];
+        $("tp-roster-count").textContent = `Peserta Masuk Lobi: ${Math.max(roster.length, subs.length)} siswa • Terkumpul: ${subs.length}`;
+
+        if (!isUserEditingFormControl()) {
+          $("cfg-drive-url").value = state.cloudUrl || "";
+          $("cfg-teacher-pin").value = vault.pin || DEFAULT_PIN;
+        }
+
+        renderTeacherQuestionList(lobby);
+        if (!$("ttab-grading").classList.contains("hidden")) renderGradingMatrix();
+        if (!$("ttab-ranking").classList.contains("hidden")) renderTeacherRanking();
+      }
+
+      /* ---------------- TEACHER LOBBY & QUESTION BANK ---------------- */
+      async function saveLobbySettings() {
+        const teacher = state.currentTeacher;
+        const currentLobby = getActiveTeacherLobby();
+        if (!teacher || !currentLobby) return;
+
+        const newCode = normalizeCode($("tp-lobby-code").value);
+        if (!newCode) {
+          showToast("Kode lobi tidak boleh kosong.");
+          return;
+        }
+
+        const oldCode = currentLobby.code;
+        currentLobby.code = newCode;
+        currentLobby.title = ($("tp-lobby-title").value || "").trim() || "Asesmen Pembelajaran";
+        currentLobby.schoolName = ($("tp-lobby-school").value || "").trim();
+        currentLobby.subject = ($("tp-lobby-subject").value || "").trim();
+        currentLobby.ownerGmail = teacher.gmail;
+        currentLobby.ownerName = teacher.name;
+
+        const vault = state.teacherVaults[teacher.gmail];
+        if (oldCode !== newCode) {
+          delete state.lobbies[oldCode];
+          delete vault.lobbies[oldCode];
+        }
+        state.lobbies[newCode] = currentLobby;
+        vault.lobbies[newCode] = currentLobby;
+        vault.activeCode = newCode;
+        state.lobbyFormDirty = false;
+
+        saveState();
+        renderTeacherDashboard(true);
+        await syncLobbyToServer(newCode);
+        showToast("Lobi " + newCode + " tersimpan & disinkronkan!");
+      }
+
+      function renderOptionInputs(options, correctIdx) {
+        const wrap = $("qf-options-list");
+        const letters = "ABCDEFGHIJ";
+        wrap.innerHTML = options.map((opt, idx) => `
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+            <input type="radio" name="qf-correct" value="${idx}" ${idx === correctIdx ? "checked" : ""} title="Tandai kunci jawaban" />
+            <span style="font-weight:800; width:20px;">${letters[idx]}.</span>
+            <input type="text" class="input qf-opt-input" value="${escHtml(opt)}" placeholder="Teks opsi ${letters[idx]}" />
+            ${options.length > 3 ? `<button type="button" class="btn btn-danger btn-sm" data-action="remove-mc-option" data-idx="${idx}">✕</button>` : ""}
+          </div>
+        `).join("");
+      }
+
+      function resetQuestionForm() {
+        $("qf-edit-id").value = "";
+        $("qf-type").value = "mc";
+        $("qf-points").value = "10";
+        $("qf-prompt").value = "";
+        $("qf-rubric").value = "";
+        $("qf-mc-box").style.display = "block";
+        $("qf-rubric-box").style.display = "none";
+        renderOptionInputs(["", "", "", ""], 0);
+      }
+
+      async function saveQuestionFromForm() {
+        const lobby = getActiveTeacherLobby();
+        if (!lobby) return;
+
+        const type = $("qf-type").value;
+        const points = Math.max(1, Number($("qf-points").value) || 10);
+        const prompt = ($("qf-prompt").value || "").trim();
+        if (!prompt) {
+          showToast("Pertanyaan soal tidak boleh kosong.");
+          return;
+        }
+
+        let options = [];
+        let correctIndex = 0;
+        if (type === "mc") {
+          const optInputs = Array.from(document.querySelectorAll(".qf-opt-input"));
+          options = optInputs.map((el) => el.value.trim());
+          if (options.some((o) => !o)) {
+            showToast("Semua teks opsi pilihan ganda wajib diisi.");
+            return;
+          }
+          const checked = document.querySelector('input[name="qf-correct"]:checked');
+          correctIndex = checked ? Number(checked.value) : 0;
+        }
+
+        const editId = $("qf-edit-id").value;
+        const qObj = {
+          id: editId || ("q_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6)),
+          type,
+          prompt,
+          options,
+          correctIndex,
+          rubric: ($("qf-rubric").value || "").trim(),
+          points
+        };
+
+        lobby.questions = extractLobbyQuestions(lobby);
+        const existingIdx = lobby.questions.findIndex((q) => q.id === editId);
+        if (existingIdx >= 0) {
+          lobby.questions[existingIdx] = qObj;
+        } else {
+          lobby.questions.push(qObj);
+        }
+
+        resetQuestionForm();
+        saveState();
+        renderTeacherDashboard(false);
+        await syncLobbyToServer(lobby.code);
+        showToast("Soal berhasil disimpan & dikirim ke server!");
+      }
+
+      async function importBulkQuestions() {
+        const lobby = getActiveTeacherLobby();
+        if (!lobby) return;
+        const raw = ($("bulk-json-input").value || "").trim();
+        const parsed = safeParse(raw, null);
+        if (!Array.isArray(parsed) || !parsed.length) {
+          showToast("Format JSON tidak valid. Harus berupa array [...] soal.");
+          return;
+        }
+        const normalized = parsed.map((q, i) => normalizeQuestion(q, i)).filter((q) => q && q.prompt);
+        if (!normalized.length) {
+          showToast("Tidak ditemukan butir soal yang valid di dalam JSON.");
+          return;
+        }
+        lobby.questions = extractLobbyQuestions(lobby).concat(normalized);
+        $("bulk-json-input").value = "";
+        $("bulk-import-box").style.display = "none";
+        saveState();
+        renderTeacherDashboard(false);
+        await syncLobbyToServer(lobby.code);
+        showToast(normalized.length + " soal berhasil diimpor & dikirim ke server!");
+      }
+
+      function renderTeacherQuestionList(lobby) {
+        const listEl = $("teacher-question-list");
+        const qs = extractLobbyQuestions(lobby);
+        if (!qs.length) {
+          listEl.innerHTML = `<p style="color:var(--text-muted); font-size:13.5px;">Belum ada soal di lobi ini. Tambahkan soal di formulir atas.</p>`;
+          return;
+        }
+        const typeLabel = { mc: "Pilihan Ganda", short: "Isian Singkat", essay: "Esai / Uraian" };
+        const letters = "ABCDEFGHIJ";
+        listEl.innerHTML = qs.map((q, i) => `
+          <div style="padding:12px; border:1px solid var(--input-border); border-radius:12px; margin-bottom:10px;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+              <div>
+                <span class="badge">${i + 1}. ${escHtml(typeLabel[q.type] || q.type)} • ${q.points} Poin</span>
+                <p style="margin:6px 0; font-weight:600; white-space:pre-wrap;">${escHtml(q.prompt)}</p>
+                ${q.type === "mc" ? `<div style="font-size:12.5px; color:var(--text-muted);">Kunci: <strong>${letters[q.correctIndex] || "A"}. ${escHtml(q.options[q.correctIndex] || "")}</strong> (${q.options.length} opsi)</div>` : ""}
+                ${q.type !== "mc" && q.rubric ? `<div style="font-size:12.5px; color:var(--text-muted);">Pedoman: ${escHtml(q.rubric)}</div>` : ""}
+              </div>
+              <div style="display:flex; gap:6px; flex-shrink:0;">
+                <button type="button" class="btn btn-outline btn-sm" data-action="edit-question" data-id="${escHtml(q.id)}">✏️ Edit</button>
+                <button type="button" class="btn btn-danger btn-sm" data-action="delete-question" data-id="${escHtml(q.id)}">🗑️</button>
+              </div>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      /* ---------------- STUDENT QUIZ FLOW ---------------- */
+      function shuffleIndices(len) {
+        const arr = Array.from({ length: len }, (_, i) => i);
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+      }
+
+      async function handleStudentJoin() {
+        const btn = $("btn-student-join");
+        const name = ($("student-name").value || "").trim();
+        const code = normalizeCode($("student-lobby-code").value);
+        const className = ($("student-class").value || "").trim();
+        const members = ($("student-members").value || "").trim();
+        const mode = $("mode-group").classList.contains("active") ? "kelompok" : "individu";
+
+        if (!name) {
+          showToast("Masukkan nama siswa atau nama kelompok.");
+          return;
+        }
+        if (!code) {
+          showToast("Masukkan Kode Lobi dari guru.");
+          return;
+        }
+
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = "⏳ Memuat Lobi & Soal...";
+        }
+
+        try {
+          const lobby = await fetchLobbyFromServer(code);
+          if (!lobby) {
+            showToast("Kode lobi '" + code + "' tidak ditemukan. Periksa kembali kode dari guru.");
+            return;
+          }
+
+          const displayName = mode === "kelompok" && members ? `${name} (${members})` : name;
+          lobby.participants = lobby.participants || [];
+          if (!lobby.participants.some((p) => p.name.toLowerCase() === displayName.toLowerCase())) {
+            lobby.participants.push({ name: displayName, className, joinedAt: Date.now() });
+            saveState();
+            postToServer("joinLobby", { code, participant: { name: displayName, className, joinedAt: Date.now() } });
+          }
+
+          const qs = extractLobbyQuestions(lobby);
+          const shuffledMaps = {};
+          qs.forEach((q) => {
+            if (q.type === "mc") shuffledMaps[q.id] = shuffleIndices(q.options.length);
+          });
+
+          state.studentSession = {
+            id: "sub_" + displayName.toLowerCase().replace(/\s+/g, "_") + "_" + code,
+            name: displayName,
+            className,
+            mode,
+            code,
+            qIndex: 0,
+            answers: {},
+            shuffledMaps
+          };
+
+          renderStudentQuiz();
+          showView("view-quiz");
+        } finally {
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = "🚀 Gabung Lobi & Mulai Asesmen";
+          }
+        }
+      }
+
+      async function reloadStudentLobby() {
+        if (!state.studentSession) return;
+        const lobby = await fetchLobbyFromServer(state.studentSession.code);
+        if (lobby) {
+          const qs = extractLobbyQuestions(lobby);
+          qs.forEach((q) => {
+            if (q.type === "mc" && !state.studentSession.shuffledMaps[q.id]) {
+              state.studentSession.shuffledMaps[q.id] = shuffleIndices(q.options.length);
+            }
+          });
+        }
+        renderStudentQuiz();
+        showToast("Data soal lobi diperbarui.");
+      }
+
+      function renderStudentQuiz() {
+        const sess = state.studentSession;
+        if (!sess) return;
+        const lobby = state.lobbies[sess.code];
+        const qs = extractLobbyQuestions(lobby);
+
+        $("quiz-lobby-badge").textContent = "Lobi: " + sess.code;
+        $("quiz-title").textContent = (lobby && lobby.title) || "Asesmen Pembelajaran";
+        $("quiz-meta").textContent = [lobby && lobby.schoolName, lobby && lobby.subject, sess.name].filter(Boolean).join(" • ");
+
+        if (!qs.length) {
+          $("quiz-empty-box").style.display = "block";
+          $("quiz-active-box").style.display = "none";
+          return;
+        }
+
+        $("quiz-empty-box").style.display = "none";
+        $("quiz-active-box").style.display = "block";
+
+        if (sess.qIndex >= qs.length) sess.qIndex = qs.length - 1;
+        if (sess.qIndex < 0) sess.qIndex = 0;
+
+        $("quiz-nav").innerHTML = qs.map((q, idx) => {
+          const hasAns = sess.answers[q.id] !== undefined && String(sess.answers[q.id]).trim() !== "";
+          return `<button type="button" class="q-num ${hasAns ? "answered" : ""} ${idx === sess.qIndex ? "active" : ""}" data-action="jump-question" data-idx="${idx}">${idx + 1}</button>`;
+        }).join("");
+
+        const q = qs[sess.qIndex];
+        $("quiz-progress-text").textContent = `Soal ${sess.qIndex + 1} dari ${qs.length} (${q.points} Poin)`;
+
+        const box = $("quiz-question-container");
+        if (q.type === "mc") {
+          const order = sess.shuffledMaps[q.id] || q.options.map((_, i) => i);
+          const letters = "ABCDEFGHIJ";
+          const selectedOrig = sess.answers[q.id];
+          box.innerHTML = `
+            <div style="font-size:16px; font-weight:700; margin-bottom:12px; line-height:1.5; white-space:pre-wrap;">${sess.qIndex + 1}. ${escHtml(q.prompt)}</div>
+            ${order.map((origIdx, dispIdx) => `
+              <button type="button" class="opt-card ${selectedOrig === origIdx ? "selected" : ""}" data-action="select-mc" data-qid="${escHtml(q.id)}" data-orig="${origIdx}">
+                <span class="opt-letter">${letters[dispIdx]}</span>
+                <span>${escHtml(q.options[origIdx])}</span>
+              </button>
+            `).join("")}
+          `;
+        } else if (q.type === "short") {
+          const val = sess.answers[q.id] || "";
+          box.innerHTML = `
+            <div style="font-size:16px; font-weight:700; margin-bottom:10px; line-height:1.5; white-space:pre-wrap;">${sess.qIndex + 1}. ${escHtml(q.prompt)}</div>
+            <label class="field-label">Jawaban Isian Singkat</label>
+            <input id="student-text-ans" class="input" type="text" value="${escHtml(val)}" placeholder="Ketik jawaban singkat Anda..." />
+          `;
+        } else {
+          const val = sess.answers[q.id] || "";
+          box.innerHTML = `
+            <div style="font-size:16px; font-weight:700; margin-bottom:10px; line-height:1.5; white-space:pre-wrap;">${sess.qIndex + 1}. ${escHtml(q.prompt)}</div>
+            <label class="field-label">Jawaban Uraian / Esai</label>
+            <textarea id="student-text-ans" class="textarea" style="min-height:130px;" placeholder="Tuliskan penjelasan lengkap Anda di sini...">${escHtml(val)}</textarea>
+          `;
+        }
+      }
+
+      function computeSubmissionMetrics(lobby, sub) {
+        const qs = extractLobbyQuestions(lobby);
+        let mcEarned = 0, mcMax = 0;
+        let manualEarned = 0, manualMax = 0;
+        const awarded = sub.awardedPoints || {};
+
+        qs.forEach((q) => {
+          if (q.type === "mc") {
+            mcMax += q.points;
+            const ansVal = sub.answers ? sub.answers[q.id] : undefined;
+            const isRight = ansVal !== undefined && ansVal !== "" && Number(ansVal) === Number(q.correctIndex);
+            const pts = isRight ? q.points : 0;
+            awarded[q.id] = pts;
+            mcEarned += pts;
+          } else {
+            manualMax += q.points;
+            const pts = Math.min(q.points, Math.max(0, Number(awarded[q.id] || 0)));
+            awarded[q.id] = pts;
+            manualEarned += pts;
+          }
+        });
+
+        const totalEarned = mcEarned + manualEarned;
+        const totalMax = mcMax + manualMax;
+        const finalScore = totalMax > 0 ? Math.round((totalEarned / totalMax) * 1000) / 10 : 0;
+
+        sub.awardedPoints = awarded;
+        sub.mcEarned = mcEarned;
+        sub.mcMax = mcMax;
+        sub.manualEarned = manualEarned;
+        sub.manualMax = manualMax;
+        sub.totalEarned = totalEarned;
+        sub.totalMax = totalMax;
+        sub.finalScore = finalScore;
+        return sub;
+      }
+
+      async function submitStudentQuiz() {
+        const sess = state.studentSession;
+        if (!sess) return;
+        const lobby = state.lobbies[sess.code];
+        if (!lobby) return;
+
+        const btn = $("btn-submit-quiz");
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = "⏳ Mengirim...";
+        }
+
+        try {
+          const qs = extractLobbyQuestions(lobby);
+          const letters = "ABCDEFGHIJ";
+          const answerTexts = {};
+          qs.forEach((q) => {
+            if (q.type === "mc") {
+              const idx = sess.answers[q.id];
+              answerTexts[q.id] = idx !== undefined ? `${letters[idx]}. ${q.options[idx] || ""}` : "(Tidak dijawab)";
+            } else {
+              answerTexts[q.id] = String(sess.answers[q.id] || "").trim() || "(Tidak dijawab)";
+            }
+          });
+
+          const sub = computeSubmissionMetrics(lobby, {
+            id: sess.id,
+            name: sess.name,
+            className: sess.className,
+            answers: { ...sess.answers },
+            answerTexts,
+            awardedPoints: {},
+            updatedAt: Date.now()
+          });
+
+          lobby.submissions = lobby.submissions || [];
+          const idx = lobby.submissions.findIndex((s) => s.id === sub.id);
+          if (idx >= 0) lobby.submissions[idx] = sub;
+          else lobby.submissions.push(sub);
+
+          saveState();
+          await postToServer("submitScore", { code: sess.code, submission: sub });
+          await syncLobbyToServer(sess.code);
+
+          renderStudentResult();
+          showView("view-result");
+          showToast("Jawaban berhasil dikirim!");
+        } finally {
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = "✅ Kumpulkan Jawaban";
+          }
+        }
+      }
+
+      function getSortedRanking(lobby) {
+        const subs = (lobby && lobby.submissions ? lobby.submissions : []).map((s) => computeSubmissionMetrics(lobby, s));
+        return subs.sort((a, b) => (b.finalScore - a.finalScore) || (b.totalEarned - a.totalEarned));
+      }
+
+      function renderPodiumHTML(ranked) {
+        const top = [ranked[1], ranked[0], ranked[2]];
+        const labels = ["🥈 Juara 2", "🥇 Juara 1", "🥉 Juara 3"];
+        const classes = ["podium-2", "podium-1", "podium-3"];
+        return top.map((item, i) => `
+          <div class="podium-box ${classes[i]}">
+            <div style="font-weight:800; font-size:13px; margin-bottom:6px;">${labels[i]}</div>
+            <div style="font-weight:800; font-size:14.5px; word-break:break-word;">${item ? escHtml(item.name) : "-"}</div>
+            <div style="font-size:13px; color:var(--text-muted); margin-top:4px;">${item ? item.finalScore + " Poin" : "-"}</div>
+          </div>
+        `).join("");
+      }
+
+      function renderStudentResult() {
+        const sess = state.studentSession;
+        const activeTeacherLobby = getActiveTeacherLobby();
+        const lobby = (sess && state.lobbies[sess.code]) || activeTeacherLobby || Object.values(state.lobbies)[0];
+        if (!lobby) {
+          $("res-heading").textContent = "Belum Ada Data Lobi";
+          $("res-sub").textContent = "Silakan masuk lobi terlebih dahulu untuk melihat peringkat.";
+          $("res-summary-cards").innerHTML = "";
+          $("res-podium").innerHTML = "";
+          $("res-leaderboard-body").innerHTML = "";
+          return;
+        }
+
+        const ranked = getSortedRanking(lobby);
+        const myIndex = sess ? ranked.findIndex((s) => s.id === sess.id) : -1;
+        const me = myIndex >= 0 ? ranked[myIndex] : null;
+        const top1 = ranked[0] || null;
+
+        $("res-heading").textContent = lobby.title || "Hasil Asesmen";
+        $("res-sub").textContent = `Kode Lobi: ${lobby.code} • Total Peserta: ${ranked.length}`;
+
+        $("res-summary-cards").innerHTML = `
+          <div style="padding:12px; border-radius:12px; border:1px solid var(--input-border);">
+            <div style="font-size:12px; color:var(--text-muted);">Peringkat Kamu</div>
+            <div style="font-size:20px; font-weight:800; color:var(--primary);">${myIndex >= 0 ? "#" + (myIndex + 1) + " dari " + ranked.length : "-"}</div>
+          </div>
+          <div style="padding:12px; border-radius:12px; border:1px solid var(--input-border);">
+            <div style="font-size:12px; color:var(--text-muted);">Nilai Kamu (PG + Esai)</div>
+            <div style="font-size:20px; font-weight:800;">${me ? me.finalScore : "-"} <span style="font-size:12px; font-weight:600;">(PG: ${me ? me.mcEarned : 0}, Esai: ${me ? me.manualEarned : 0})</span></div>
+          </div>
+          <div style="padding:12px; border-radius:12px; border:1px solid var(--input-border);">
+            <div style="font-size:12px; color:var(--text-muted);">Skor Tertinggi (#1)</div>
+            <div style="font-size:16px; font-weight:800; color:var(--success);">${top1 ? escHtml(top1.name) + " (" + top1.finalScore + ")" : "-"}</div>
+          </div>
+        `;
+
+        $("res-podium").innerHTML = renderPodiumHTML(ranked);
+        $("res-leaderboard-body").innerHTML = ranked.map((s, idx) => `
+          <tr style="${sess && s.id === sess.id ? "background:rgba(155,59,90,0.12); font-weight:700;" : ""}">
+            <td>#${idx + 1}</td>
+            <td>${escHtml(s.name)} ${sess && s.id === sess.id ? '<span class="badge">Kamu</span>' : ""}</td>
+            <td>${escHtml(s.className || "-")}</td>
+            <td>${s.mcEarned} / ${s.mcMax}</td>
+            <td>${s.manualEarned} / ${s.manualMax}</td>
+            <td><strong>${s.finalScore}</strong></td>
+          </tr>
+        `).join("");
+      }
+
+      /* ---------------- TEACHER GRADING MATRIX ---------------- */
+      function renderGradingMatrix() {
+        const lobby = getActiveTeacherLobby();
+        if (!lobby) return;
+        const allQs = extractLobbyQuestions(lobby);
+        const qs = state.gradeFilter === "manual" ? allQs.filter((q) => q.type !== "mc") : allQs;
+        const subs = lobby.submissions || [];
+
+        $("grading-thead").innerHTML = `
+          <tr>
+            <th class="sticky-col">Peserta &amp; Total Nilai</th>
+            ${qs.map((q) => {
+              const origNo = allQs.findIndex((x) => x.id === q.id) + 1;
+              return `<th>Soal #${origNo} (${escHtml(q.type.toUpperCase())} • Maks ${q.points})</th>`;
+            }).join("")}
+          </tr>
+        `;
+
+        if (!subs.length) {
+          $("grading-tbody").innerHTML = `<tr><td colspan="${qs.length + 1}" style="text-align:center; color:var(--text-muted);">Belum ada jawaban siswa yang masuk di lobi ini.</td></tr>`;
+          return;
+        }
+
+        $("grading-tbody").innerHTML = subs.map((rawSub) => {
+          const sub = computeSubmissionMetrics(lobby, rawSub);
+          return `
+            <tr>
+              <td class="sticky-col">
+                <div style="font-weight:800;">${escHtml(sub.name)}</div>
+                <div style="font-size:12px; color:var(--text-muted);">${escHtml(sub.className || "Tanpa Kelas")}</div>
+                <div style="margin-top:4px; font-size:12.5px;">
+                  PG: <strong>${sub.mcEarned}</strong> | Esai: <strong>${sub.manualEarned}</strong><br/>
+                  Nilai Akhir: <span class="badge badge-ok">${sub.finalScore}</span>
+                </div>
+              </td>
+              ${qs.map((q) => {
+                const ansText = (sub.answerTexts && sub.answerTexts[q.id]) || "-";
+                const curPts = Number(sub.awardedPoints[q.id] || 0);
+                if (q.type === "mc") {
+                  const ok = curPts > 0;
+                  return `
+                    <td>
+                      <div style="margin-bottom:6px; white-space:pre-wrap;">${escHtml(ansText)}</div>
+                      <span class="badge ${ok ? "badge-ok" : "badge-warn"}">${ok ? "Benar (+" + curPts + ")" : "Salah (0)"}</span>
+                    </td>
+                  `;
+                }
+                const pcts = [0, 0.25, 0.5, 0.75, 1];
+                return `
+                  <td style="min-width:225px;">
+                    <div style="white-space:pre-wrap; margin-bottom:6px; max-height:95px; overflow-y:auto;">${escHtml(ansText)}</div>
+                    <div class="pill-row">
+                      ${pcts.map((p) => {
+                        const val = Math.round(q.points * p * 10) / 10;
+                        return `<button type="button" class="pt-pill ${curPts === val ? "active" : ""}" data-action="set-cell-point" data-sub="${escHtml(sub.id)}" data-qid="${escHtml(q.id)}" data-pts="${val}">${val}</button>`;
+                      }).join("")}
+                      <input type="number" class="input" style="width:66px; padding:3px 6px; font-size:12px;" min="0" max="${q.points}" step="0.5" value="${curPts}" data-action="input-cell-point" data-sub="${escHtml(sub.id)}" data-qid="${escHtml(q.id)}" />
+                    </div>
+                  </td>
+                `;
+              }).join("")}
+            </tr>
+          `;
+        }).join("");
+      }
+
+      function renderTeacherRanking() {
+        const lobby = getActiveTeacherLobby();
+        if (!lobby) return;
+        const ranked = getSortedRanking(lobby);
+        $("teacher-podium").innerHTML = renderPodiumHTML(ranked);
+        $("teacher-ranking-body").innerHTML = ranked.map((s, idx) => `
+          <tr>
+            <td>#${idx + 1}</td>
+            <td><strong>${escHtml(s.name)}</strong></td>
+            <td>${escHtml(s.className || "-")}</td>
+            <td>${s.mcEarned} / ${s.mcMax}</td>
+            <td>${s.manualEarned} / ${s.manualMax}</td>
+            <td>${s.totalEarned} / ${s.totalMax}</td>
+            <td><strong>${s.finalScore}</strong></td>
+          </tr>
+        `).join("");
+      }
+
+      /* ---------------- PURE OPENXML 3-SHEET .XLSX GENERATOR ---------------- */
+      function xmlEsc(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function colLetter(n) {
+        let s = "";
+        while (n >= 0) {
+          s = String.fromCharCode((n % 26) + 65) + s;
+          n = Math.floor(n / 26) - 1;
+        }
+        return s;
+      }
+
+      function buildSheetXml(rows) {
+        const body = rows.map((row, rIdx) => {
+          const cells = row.map((val, cIdx) => {
+            const ref = colLetter(cIdx) + (rIdx + 1);
+            if (typeof val === "number" && Number.isFinite(val)) {
+              return `<c r="${ref}"><v>${val}</v></c>`;
+            }
+            return `<c r="${ref}" t="inlineStr"><is><t>${xmlEsc(val)}</t></is></c>`;
+          }).join("");
+          return `<row r="${rIdx + 1}">${cells}</row>`;
+        }).join("");
+        return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>${body}</sheetData></worksheet>`;
+      }
+
+      function crc32(buf) {
+        let crc = -1;
+        for (let i = 0; i < buf.length; i++) {
+          crc ^= buf[i];
+          for (let j = 0; j < 8; j++) {
+            crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0);
+          }
+        }
+        return (crc ^ -1) >>> 0;
+      }
+
+      function createZipBlob(files) {
+        const enc = new TextEncoder();
+        const parts = [];
+        const central = [];
+        let offset = 0;
+
+        files.forEach((f) => {
+          const nameBytes = enc.encode(f.name);
+          const dataBytes = enc.encode(f.content);
+          const crc = crc32(dataBytes);
+
+          const local = new Uint8Array(30 + nameBytes.length);
+          const lv = new DataView(local.buffer);
+          lv.setUint32(0, 0x04034b50, true);
+          lv.setUint16(4, 20, true);
+          lv.setUint32(14, crc, true);
+          lv.setUint32(18, dataBytes.length, true);
+          lv.setUint32(22, dataBytes.length, true);
+          lv.setUint16(26, nameBytes.length, true);
+          local.set(nameBytes, 30);
+
+          parts.push(local, dataBytes);
+
+          const cd = new Uint8Array(46 + nameBytes.length);
+          const cv = new DataView(cd.buffer);
+          cv.setUint32(0, 0x02014b50, true);
+          cv.setUint16(4, 20, true);
+          cv.setUint16(6, 20, true);
+          cv.setUint32(16, crc, true);
+          cv.setUint32(20, dataBytes.length, true);
+          cv.setUint32(24, dataBytes.length, true);
+          cv.setUint16(28, nameBytes.length, true);
+          cv.setUint32(42, offset, true);
+          cd.set(nameBytes, 46);
+          central.push(cd);
+
+          offset += local.length + dataBytes.length;
+        });
+
+        const cdSize = central.reduce((sum, c) => sum + c.length, 0);
+        const eocd = new Uint8Array(22);
+        const ev = new DataView(eocd.buffer);
+        ev.setUint32(0, 0x06054b50, true);
+        ev.setUint16(8, files.length, true);
+        ev.setUint16(10, files.length, true);
+        ev.setUint32(12, cdSize, true);
+        ev.setUint32(16, offset, true);
+
+        return new Blob([...parts, ...central, eocd], {
+          type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        });
+      }
+
+      function exportLobbyExcel() {
+        const lobby = getActiveTeacherLobby();
+        if (!lobby) return;
+        const ranked = getSortedRanking(lobby);
+        const qs = extractLobbyQuestions(lobby);
+        const letters = "ABCDEFGHIJ";
+
+        const sheet1 = [
+          ["Peringkat", "Nama Peserta", "Kelas", "Skor PG", "Maks PG", "Skor Isian/Esai", "Maks Isian/Esai", "Total Poin", "Nilai Akhir (0-100)"],
+          ...ranked.map((s, i) => [i + 1, s.name, s.className || "-", s.mcEarned, s.mcMax, s.manualEarned, s.manualMax, s.totalEarned, s.finalScore])
+        ];
+
+        const sheet2Header = ["Nama Peserta", "Kelas", "Nilai Akhir"];
+        qs.forEach((_, i) => {
+          sheet2Header.push(`Jawaban #${i + 1}`, `Poin #${i + 1}`);
+        });
+        const sheet2 = [
+          sheet2Header,
+          ...ranked.map((s) => {
+            const row = [s.name, s.className || "-", s.finalScore];
+            qs.forEach((q) => {
+              row.push((s.answerTexts && s.answerTexts[q.id]) || "-", Number(s.awardedPoints[q.id] || 0));
+            });
+            return row;
+          })
+        ];
+
+        const sheet3 = [
+          ["No", "Tipe Soal", "Pertanyaan", "Bobot Poin", "Kunci / Pedoman Penskoran"],
+          ...qs.map((q, i) => [
+            i + 1,
+            q.type === "mc" ? "Pilihan Ganda" : q.type === "short" ? "Isian Singkat" : "Esai",
+            q.prompt,
+            q.points,
+            q.type === "mc" ? `${letters[q.correctIndex] || "A"}. ${q.options[q.correctIndex] || ""}` : (q.rubric || "-")
+          ])
+        ];
+
+        const blob = createZipBlob([
+          {
+            name: "[Content_Types].xml",
+            content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+  <Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+  <Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+  <Override PartName="/xl/worksheets/sheet3.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+</Types>`
+          },
+          {
+            name: "_rels/.rels",
+            content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
+</Relationships>`
+          },
+          {
+            name: "xl/workbook.xml",
+            content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <sheets>
+    <sheet name="Rekap Nilai Raport" sheetId="1" r:id="rId1"/>
+    <sheet name="Rincian Jawaban" sheetId="2" r:id="rId2"/>
+    <sheet name="Kunci &amp; Soal" sheetId="3" r:id="rId3"/>
+  </sheets>
+</workbook>`
+          },
+          {
+            name: "xl/_rels/workbook.xml.rels",
+            content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>
+  <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/>
+  <Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet3.xml"/>
+</Relationships>`
+          },
+          { name: "xl/worksheets/sheet1.xml", content: buildSheetXml(sheet1) },
+          { name: "xl/worksheets/sheet2.xml", content: buildSheetXml(sheet2) },
+          { name: "xl/worksheets/sheet3.xml", content: buildSheetXml(sheet3) }
+        ]);
+
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `Raport_Arena_Cendekia_${lobby.code}.xlsx`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+        showToast("File Excel (.xlsx) 3-Sheet berhasil diunduh!");
+      }
+
+      /* ---------------- CENTRALIZED EVENT DELEGATION ---------------- */
+      document.addEventListener("click", async (e) => {
+        try {
+          const tabBtn = e.target.closest("[data-tab]");
+          if (tabBtn) {
+            switchTeacherTab(tabBtn.dataset.tab);
+            return;
+          }
+
+          const actEl = e.target.closest("[data-action]");
+          if (!actEl) {
+            if (!e.target.closest(".nav-right")) {
+              $("main-menu").classList.add("hidden");
+            }
+            return;
+          }
+
+          const action = actEl.dataset.action;
+
+          if (action === "toggle-menu") {
+            $("main-menu").classList.toggle("hidden");
+          } else if (action === "go-home") {
+            showView("view-home");
+          } else if (action === "open-teacher-entry") {
+            if (state.currentTeacher) {
+              renderTeacherDashboard(true);
+              showView("view-teacher");
+            } else {
+              showView("view-teacher-auth");
+            }
+          } else if (action === "open-public-board") {
+            renderStudentResult();
+            showView("view-result");
+          } else if (action === "open-modal") {
+            $("main-menu").classList.add("hidden");
+            const m = $(actEl.dataset.modal);
+            if (m) m.classList.remove("hidden");
+          } else if (action === "close-modals") {
+            document.querySelectorAll(".modal-backdrop").forEach((m) => m.classList.add("hidden"));
+          } else if (action === "set-theme") {
+            state.ui.theme = actEl.dataset.val;
+            applyUiPreferences();
+            saveState();
+          } else if (action === "set-ui-mode") {
+            state.ui.mode = actEl.dataset.val;
+            applyUiPreferences();
+            saveState();
+          } else if (action === "set-card-style") {
+            state.ui.card = actEl.dataset.val;
+            applyUiPreferences();
+            saveState();
+          } else if (action === "set-participant-mode") {
+            const isGroup = actEl.dataset.val === "kelompok";
+            $("mode-indiv").classList.toggle("active", !isGroup);
+            $("mode-group").classList.toggle("active", isGroup);
+            $("group-members-wrap").style.display = isGroup ? "block" : "none";
+            $("label-student-name").textContent = isGroup ? "Nama Kelompok / Ketua" : "Nama Lengkap Siswa";
+          } else if (action === "student-join") {
+            await handleStudentJoin();
+          } else if (action === "reload-student-lobby") {
+            await reloadStudentLobby();
+          } else if (action === "jump-question") {
+            if (state.studentSession) {
+              state.studentSession.qIndex = Number(actEl.dataset.idx);
+              renderStudentQuiz();
+            }
+          } else if (action === "prev-question") {
+            if (state.studentSession && state.studentSession.qIndex > 0) {
+              state.studentSession.qIndex--;
+              renderStudentQuiz();
+            }
+          } else if (action === "next-question") {
+            if (state.studentSession) {
+              state.studentSession.qIndex++;
+              renderStudentQuiz();
+            }
+          } else if (action === "select-mc") {
+            if (state.studentSession) {
+              state.studentSession.answers[actEl.dataset.qid] = Number(actEl.dataset.orig);
+              renderStudentQuiz();
+            }
+          } else if (action === "submit-quiz") {
+            await submitStudentQuiz();
+          } else if (action === "refresh-leaderboard") {
+            if (state.studentSession) await fetchLobbyFromServer(state.studentSession.code);
+            renderStudentResult();
+            showToast("Peringkat diperbarui.");
+          } else if (action === "teacher-login") {
+            handleTeacherLogin();
+          } else if (action === "teacher-logout") {
+            clearInterval(state.pollTimer);
+            state.currentTeacher = null;
+            saveState();
+            showView("view-teacher-auth");
+          } else if (action === "save-lobby") {
+            await saveLobbySettings();
+          } else if (action === "new-lobby") {
+            const teacher = state.currentTeacher;
+            if (!teacher) return;
+            const code = "AC" + Math.floor(1000 + Math.random() * 9000);
+            const lobby = createEmptyLobby(code, teacher);
+            state.lobbies[code] = lobby;
+            state.teacherVaults[teacher.gmail].lobbies[code] = lobby;
+            state.teacherVaults[teacher.gmail].activeCode = code;
+            state.lobbyFormDirty = false;
+            saveState();
+            renderTeacherDashboard(true);
+            showToast("Lobi baru " + code + " dibuat.");
+          } else if (action === "copy-lobby-code") {
+            const c = normalizeCode($("tp-lobby-code").value);
+            if (navigator.clipboard && c) await navigator.clipboard.writeText(c);
+            showToast("Kode Lobi " + c + " disalin!");
+          } else if (action === "copy-gas-code") {
+            const txt = $("gas-source-code").textContent;
+            if (navigator.clipboard) await navigator.clipboard.writeText(txt);
+            showToast("Kode.gs berhasil disalin ke clipboard!");
+          } else if (action === "sync-now") {
+            const lobby = getActiveTeacherLobby();
+            if (lobby) {
+              await syncLobbyToServer(lobby.code);
+              await fetchLobbyFromServer(lobby.code);
+              renderTeacherDashboard(false);
+              showToast("Sinkronisasi server selesai.");
+            }
+          } else if (action === "toggle-bulk-box") {
+            const box = $("bulk-import-box");
+            box.style.display = box.style.display === "none" ? "block" : "none";
+          } else if (action === "import-bulk-json") {
+            await importBulkQuestions();
+          } else if (action === "add-mc-option") {
+            const cur = Array.from(document.querySelectorAll(".qf-opt-input")).map((el) => el.value);
+            if (cur.length >= 10) {
+              showToast("Maksimal 10 opsi pilihan ganda.");
+              return;
+            }
+            const checked = document.querySelector('input[name="qf-correct"]:checked');
+            cur.push("");
+            renderOptionInputs(cur, checked ? Number(checked.value) : 0);
+          } else if (action === "remove-mc-option") {
+            const idx = Number(actEl.dataset.idx);
+            const cur = Array.from(document.querySelectorAll(".qf-opt-input")).map((el) => el.value);
+            if (cur.length <= 3) return;
+            cur.splice(idx, 1);
+            renderOptionInputs(cur, 0);
+          } else if (action === "save-question") {
+            await saveQuestionFromForm();
+          } else if (action === "reset-q-form") {
+            resetQuestionForm();
+          } else if (action === "edit-question") {
+            const lobby = getActiveTeacherLobby();
+            const q = extractLobbyQuestions(lobby).find((x) => x.id === actEl.dataset.id);
+            if (!q) return;
+            $("qf-edit-id").value = q.id;
+            $("qf-type").value = q.type;
+            $("qf-points").value = q.points;
+            $("qf-prompt").value = q.prompt;
+            $("qf-rubric").value = q.rubric || "";
+            $("qf-mc-box").style.display = q.type === "mc" ? "block" : "none";
+            $("qf-rubric-box").style.display = q.type !== "mc" ? "block" : "none";
+            if (q.type === "mc") renderOptionInputs(q.options, q.correctIndex);
+            $("qf-prompt").focus();
+          } else if (action === "delete-question") {
+            const lobby = getActiveTeacherLobby();
+            if (!lobby) return;
+            lobby.questions = extractLobbyQuestions(lobby).filter((x) => x.id !== actEl.dataset.id);
+            saveState();
+            renderTeacherDashboard(false);
+            await syncLobbyToServer(lobby.code);
+            showToast("Soal dihapus.");
+          } else if (action === "set-grade-filter") {
+            state.gradeFilter = actEl.dataset.val;
+            $("filter-all-q").classList.toggle("active", state.gradeFilter === "all");
+            $("filter-manual-q").classList.toggle("active", state.gradeFilter === "manual");
+            renderGradingMatrix();
+          } else if (action === "set-cell-point") {
+            const lobby = getActiveTeacherLobby();
+            if (!lobby) return;
+            const sub = (lobby.submissions || []).find((s) => s.id === actEl.dataset.sub);
+            if (sub) {
+              sub.awardedPoints = sub.awardedPoints || {};
+              sub.awardedPoints[actEl.dataset.qid] = Number(actEl.dataset.pts);
+              sub.updatedAt = Date.now();
+              computeSubmissionMetrics(lobby, sub);
+              saveState();
+              renderGradingMatrix();
+            }
+          } else if (action === "submit-all-grades") {
+            const lobby = getActiveTeacherLobby();
+            if (lobby) {
+              (lobby.submissions || []).forEach((s) => {
+                s.updatedAt = Date.now();
+                computeSubmissionMetrics(lobby, s);
+              });
+              saveState();
+              await syncLobbyToServer(lobby.code);
+              renderTeacherRanking();
+              showToast("Semua nilai koreksi disimpan & diperbarui!");
+            }
+          } else if (action === "request-excel-export") {
+            $("export-pin-input").value = "";
+            $("modal-pin-export").classList.remove("hidden");
+          } else if (action === "confirm-excel-export") {
+            const teacher = state.currentTeacher;
+            const vault = teacher ? state.teacherVaults[teacher.gmail] : null;
+            const expected = (vault && vault.pin) || DEFAULT_PIN;
+            if (($("export-pin-input").value || "").trim() !== expected) {
+              showToast("PIN Guru tidak sesuai!");
+              return;
+            }
+            $("modal-pin-export").classList.add("hidden");
+            exportLobbyExcel();
+          } else if (action === "save-cloud-pin") {
+            const teacher = state.currentTeacher;
+            if (!teacher) return;
+            state.cloudUrl = ($("cfg-drive-url").value || "").trim();
+            const newPin = ($("cfg-teacher-pin").value || "").trim() || DEFAULT_PIN;
+            state.teacherVaults[teacher.gmail].pin = newPin;
+            teacher.pin = newPin;
+            saveState();
+            showToast("Konfigurasi Cloud & PIN diperbarui.");
+          } else if (action === "ping-cloud") {
+            const lobby = getActiveTeacherLobby();
+            if (lobby) {
+              await fetchLobbyFromServer(lobby.code);
+              showToast(state.cloudUrl ? "Pengecekan server selesai." : "URL server masih kosong.");
+            }
+          }
+        } catch (err) {
+          console.error("Action handler error:", err);
+        }
+      });
+
+      document.addEventListener("input", (e) => {
+        const el = e.target;
+        if (!el) return;
+        if (el.closest("#ttab-lobby")) {
+          state.lobbyFormDirty = true;
+        }
+        if (el.id === "student-text-ans" && state.studentSession) {
+          const lobby = state.lobbies[state.studentSession.code];
+          const qs = extractLobbyQuestions(lobby);
+          const q = qs[state.studentSession.qIndex];
+          if (q) {
+            state.studentSession.answers[q.id] = el.value;
+            const navBtns = $("quiz-nav").querySelectorAll(".q-num");
+            if (navBtns[state.studentSession.qIndex]) {
+              navBtns[state.studentSession.qIndex].classList.toggle("answered", el.value.trim().length > 0);
+            }
+          }
+        }
+        if (el.dataset && el.dataset.action === "input-cell-point") {
+          const lobby = getActiveTeacherLobby();
+          if (!lobby) return;
+          const sub = (lobby.submissions || []).find((s) => s.id === el.dataset.sub);
+          if (sub) {
+            sub.awardedPoints = sub.awardedPoints || {};
+            sub.awardedPoints[el.dataset.qid] = Number(el.value) || 0;
+            sub.updatedAt = Date.now();
+            computeSubmissionMetrics(lobby, sub);
+            saveState();
+          }
+        }
+      });
+
+      document.addEventListener("change", (e) => {
+        const el = e.target;
+        if (!el) return;
+        if (el.dataset && el.dataset.action === "change-q-type") {
+          const isMc = el.value === "mc";
+          $("qf-mc-box").style.display = isMc ? "block" : "none";
+          $("qf-rubric-box").style.display = isMc ? "none" : "block";
+        }
+        if (el.dataset && el.dataset.action === "switch-lobby") {
+          const teacher = state.currentTeacher;
+          if (!teacher) return;
+          state.teacherVaults[teacher.gmail].activeCode = el.value;
+          state.lobbyFormDirty = false;
+          saveState();
+          renderTeacherDashboard(true);
+        }
+      });
+
+      /* ---------------- INIT ---------------- */
+      loadState();
+      resetQuestionForm();
+    })();
+  </script>
+</body>
+</html>
